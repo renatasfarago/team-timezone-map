@@ -20,16 +20,17 @@ Interactive support team schedule visualization across time zones.
 2. Ranjana (India, UTC+4.5)
 3. Luca (Ireland, UTC+1)
 4. Aleksandar (Serbia, UTC+2)
-5. Milena (Serbia, UTC+2)
-6. Renata (Portugal, UTC+1)
-7. Juan (Argentina, UTC-4)
-8. Hannes (Brazil, UTC-4)
-9. Fede (Argentina, UTC-4)
-10. Cesar (Costa Rica, UTC-6)
-11. João (Brazil, UTC-4)
-12. Marco (Costa Rica, UTC-6)
-13. Marci (Costa Rica, UTC-6)
-14. Everton (Brazil, UTC-4)
+5. Tamara (Serbia, UTC+2)
+6. Milena (Serbia, UTC+2)
+7. Renata (Portugal, UTC+1)
+8. Juan (Argentina, UTC-4)
+9. Hannes (Brazil, UTC-4)
+10. Fede (Argentina, UTC-4)
+11. Cesar (Costa Rica, UTC-6)
+12. João (Brazil, UTC-4)
+13. Marco (Costa Rica, UTC-6)
+14. Marci (Costa Rica, UTC-6)
+15. Everton (Brazil, UTC-4)
 
 ### Technical support team
 
@@ -37,7 +38,11 @@ Mitali, Ranjana, Aleksandar, Renata, Juan, Hannes, João, Marco, and Everton.
 
 ### Support operations team
 
-Luca, Fede, Cesar, and Marci.
+Luca, Tamara, Fede, Cesar, and Marci.
+
+### Incident specialists
+
+Mitali, Ranjana, Aleksandar, Tamara, Juan, Cesar, João, Marco, and Marci.
 
 ## Working Hours
 
@@ -46,6 +51,8 @@ Each team member's schedule displays a 7-hour-and-40-minute work window, with lu
 The current local schedules include:
 
 - Luca: 04:00-11:40 (Ireland, UTC+1)
+- Tamara: 07:00-15:40 (Serbia, UTC+2)
+- Milena: 07:00-15:40 (Serbia, UTC+2)
 - Fede: 08:10-16:50 (Argentina, UTC-4)
 - Hannes: 08:00-16:40 (Brazil, UTC-4)
 - Cesar: 07:00-15:40 (Costa Rica, UTC-6)

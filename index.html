@@ -447,6 +447,7 @@
       { name: 'Ranjana', country: 'India', timeZone: 'Asia/Kolkata', start: 2 + 41/60, end: 2 + 41/60 + TOTAL_SHIFT_HOURS },
       { name: 'Luca', country: 'Ireland', timeZone: 'Europe/Dublin', start: 4, end: 4 + TOTAL_SHIFT_HOURS },
       { name: 'Aleksandar', country: 'Serbia', timeZone: 'Europe/Belgrade', start: 6, end: 6 + TOTAL_SHIFT_HOURS },
+      { name: 'Tamara', country: 'Serbia', timeZone: 'Europe/Belgrade', start: 7, end: 7 + TOTAL_SHIFT_HOURS },
       { name: 'Milena', country: 'Serbia', timeZone: 'Europe/Belgrade', start: 7, end: 7 + TOTAL_SHIFT_HOURS },
       { name: 'Renata', country: 'Portugal', timeZone: 'Europe/Lisbon', start: 9, end: 9 + TOTAL_SHIFT_HOURS },
       { name: 'Everton', country: 'Brazil', timeZone: 'America/Sao_Paulo', start: 10, end: 18 + 40/60 },
@@ -463,11 +464,12 @@
       .map(member => ({ ...member }));
     const operationsData = [
       { name: 'Luca', country: 'Ireland', timeZone: 'Europe/Dublin', start: 4, end: 4 + TOTAL_SHIFT_HOURS },
+      { name: 'Tamara', country: 'Serbia', timeZone: 'Europe/Belgrade', start: 7, end: 7 + TOTAL_SHIFT_HOURS },
       { name: 'Fede', country: 'Argentina', timeZone: 'America/Argentina/Buenos_Aires', start: 12, end: 20 + 40/60 },
       { name: 'Cesar', country: 'Costa Rica', timeZone: 'America/Costa_Rica', start: 13, end: 13 + TOTAL_SHIFT_HOURS },
       { name: 'Marci', country: 'Costa Rica', timeZone: 'America/Costa_Rica', start: 15, end: 15 + TOTAL_SHIFT_HOURS }
     ];
-    const incidentTeamMembers = new Set(['Mitali', 'Ranjana', 'Aleksandar', 'Juan', 'Cesar', 'João', 'Marco', 'Marci']);
+    const incidentTeamMembers = new Set(['Mitali', 'Ranjana', 'Aleksandar', 'Tamara', 'Juan', 'Cesar', 'João', 'Marco', 'Marci']);
     const incidentData = data
       .filter(member => incidentTeamMembers.has(member.name))
       .map(member => ({ ...member }));
@@ -476,13 +478,14 @@
     const TECHNICAL_STORAGE_KEY = 'technicalTeamSchedule';
     const OPERATIONS_STORAGE_KEY = 'operationsTeamSchedule';
     const INCIDENT_STORAGE_KEY = 'incidentSpecialistsSchedule';
-    const STORAGE_VERSION = 27;
+    const STORAGE_VERSION = 28;
     const daylightSavingCountries = new Set(['Ireland', 'Serbia', 'Portugal']);
     const previousDefaultSchedules = new Map([
       ['Mitali', [3, 3 + TOTAL_SHIFT_HOURS]],
       ['Ranjana', [3 + 41/60, 3 + 41/60 + TOTAL_SHIFT_HOURS]],
       ['Luca', [3, 3 + TOTAL_SHIFT_HOURS]],
       ['Aleksandar', [5, 5 + TOTAL_SHIFT_HOURS]],
+      ['Tamara', [7, 7 + TOTAL_SHIFT_HOURS]],
       ['Milena', [6, 6 + TOTAL_SHIFT_HOURS]],
       ['Renata', [8, 8 + TOTAL_SHIFT_HOURS]],
       ['Everton', [11, 19 + 40/60]],
@@ -499,6 +502,7 @@
           return fallback;
         }
         const fallbackMembers = new Map(fallback.map(member => [member.name, member]));
+        const fallbackIndexes = new Map(fallback.map((member, index) => [member.name, index]));
         return parsed.members
           .filter(member => fallbackMembers.has(member.name))
           .map(member => {
@@ -512,7 +516,9 @@
               ? { ...mergedMember, start: defaultMember.start, end: defaultMember.end }
               : mergedMember;
           })
-          .sort((a, b) => a.start - b.start || a.name.localeCompare(b.name));
+          .sort((a, b) => a.start - b.start
+            || (fallbackIndexes.get(a.name) ?? Number.MAX_SAFE_INTEGER)
+              - (fallbackIndexes.get(b.name) ?? Number.MAX_SAFE_INTEGER));
       } catch (error) {
         return fallback;
       }
