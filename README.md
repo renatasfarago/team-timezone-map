@@ -4,37 +4,41 @@ Interactive support team schedule visualization across time zones.
 
 ## Features
 
-- Visual 24-hour timeline with UTC reference
-- Three team views: Support team, Technical support team, and Support operations team
-- Editable work windows for each team member
-- Separate browser-persisted schedules for each team view
-- Local time display based on each member's UTC offset
-- Yellow country labels for countries that observe daylight saving time
-- Tooltips explaining the daylight saving time indicator
+- Visual 24-hour timeline with UTC columns and each member's local time in the cells
+- Four team views: Support team, Technical support team, Support operations team, and Incident specialists
+- Live "now" marker across the current hour, refreshed every 30 seconds
+- "On shift" coverage row showing the fewest people on shift each hour (red = nobody, amber = one person)
+- "Who's on shift" panel for the current hour, or for any hour you click
+- Column labels in UTC or in your own time zone
+- Editable shift start, end, and lunch time, entered in the member's local time
+- Edits are saved only in your browser, marked "Edited", and can be reset per member or per view
+- Yellow country labels for time zones that observe daylight saving time (detected automatically)
+- Keyboard accessible: tabs, hour columns, edit buttons, and the edit dialog
 
 ## Team Views
 
 ### Support team
 
-1. Mitali (India, UTC+4.5)
-2. Ranjana (India, UTC+4.5)
-3. Luca (Ireland, UTC+1)
-4. Aleksandar (Serbia, UTC+2)
-5. Tamara (Serbia, UTC+2)
-6. Milena (Serbia, UTC+2)
-7. Renata (Portugal, UTC+1)
-8. Juan (Argentina, UTC-4)
-9. Hannes (Brazil, UTC-4)
-10. Fede (Argentina, UTC-4)
-11. Cesar (Costa Rica, UTC-6)
-12. João (Brazil, UTC-4)
-13. Marco (Costa Rica, UTC-6)
-14. Marci (Costa Rica, UTC-6)
-15. Everton (Brazil, UTC-4)
+UTC offsets are calculated live from each member's time zone, so they follow daylight saving changes automatically.
+
+1. Mitali (India)
+2. Ranjana (India)
+3. Luca (Ireland)
+4. Aleksandar (Serbia)
+5. Tamara (Serbia)
+6. Milena (Serbia)
+7. Renata (Portugal)
+8. Everton (Brazil)
+9. Hannes (Brazil)
+10. Fede (Argentina)
+11. Cesar (Costa Rica)
+12. João (Brazil)
+13. Marci (Costa Rica)
+14. Marco (Costa Rica)
 
 ### Technical support team
 
-Mitali, Ranjana, Aleksandar, Renata, Juan, Hannes, João, Marco, and Everton.
+Mitali, Ranjana, Aleksandar, Renata, Everton, Hannes, João, and Marco.
 
 ### Support operations team
 
@@ -42,39 +46,26 @@ Luca, Tamara, Fede, Cesar, and Marci.
 
 ### Incident specialists
 
-Mitali, Ranjana, Aleksandar, Tamara, Juan, Cesar, João, Marco, and Marci.
+Mitali, Ranjana, Aleksandar, Tamara, Cesar, João, Marci, and Marco.
 
 ## Working Hours
 
-Each team member's schedule displays a 7-hour-and-40-minute work window, with lunch marked in orange.
+Each shift is 7 hours 40 minutes of work plus a 1-hour lunch break (8 hours 40 minutes in total). Lunch is shown as a striped amber block, 4 hours after the shift starts unless edited.
 
-The current local schedules include:
-
-- Luca: 04:00-11:40 (Ireland, UTC+1)
-- Tamara: 07:00-15:40 (Serbia, UTC+2)
-- Milena: 07:00-15:40 (Serbia, UTC+2)
-- Fede: 08:10-16:50 (Argentina, UTC-4)
-- Hannes: 08:00-16:40 (Brazil, UTC-4)
-- Cesar: 07:00-15:40 (Costa Rica, UTC-6)
-- Marci: 09:00-16:40 (Costa Rica, UTC-6)
+Default schedules are defined in UTC in `index.html` (the `data` array). Each member's local hours are shown in the member column.
 
 ## Daylight Saving Time
 
-The following countries in the roster observe daylight saving time:
-
-- Ireland
-- Serbia
-- Portugal
-
-These countries are highlighted in yellow in the interface, with a tooltip explaining the indicator. India, Argentina, Brazil, and Costa Rica do not currently observe daylight saving time.
+Countries whose time zone observes daylight saving time (currently Ireland, Serbia, and Portugal) are highlighted in yellow, with a tooltip explaining the indicator. This is detected automatically from the time zone, so no list needs to be maintained.
 
 ## How to Use
 
 1. Open `index.html` in a browser.
 2. Select a team view using the tabs.
-3. Click a team member's name to edit their work window.
-4. Changes are saved automatically in the browser for the selected team view.
-5. Green cells represent working hours; orange cells represent lunch.
+3. Check the panel above the table to see who is on shift now; click any hour column to check another time.
+4. Use the "On shift" row at the bottom to spot coverage gaps.
+5. Click **Edit** on a member's row to change their shift or lunch time (in their local time).
+6. Edits are saved only in your browser. Use **Reset my edits** to return to the default schedule.
 
 ## How to Run Locally
 
@@ -109,7 +100,7 @@ Open the local URL shown in the terminal.
 
 - The project is a standalone HTML file with inline CSS and JavaScript.
 - No build step or external dependencies are required.
-- Schedule data is stored in browser `localStorage`.
+- Only edited members are stored in browser `localStorage` (one key per team view), so changes to the defaults in code show up for everyone who hasn't edited that member.
 - The table uses UTC columns and displays each member's corresponding local time.
 
 ---

@@ -18,6 +18,25 @@
       max-width: 1600px;
       margin: 0 auto;
     }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    [hidden] { display: none !important; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    /* Tabs */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -37,24 +56,26 @@
       border: 1px solid transparent;
       border-radius: 11px;
       background: transparent;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.85);
       font-size: 0.9rem;
       font-weight: 700;
       white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .tab-button:hover {
       background: rgba(255, 255, 255, 0.12);
       color: white;
-      transform: none;
     }
     .tab-button.active {
       background: white;
       color: #3730a3;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
     }
+
+    /* Hero */
     .view-label {
       margin-bottom: 0.5rem;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.75);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -72,62 +93,170 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
     .hero p {
       max-width: 760px;
       font-size: 1rem;
-      line-height: 1.75;
-      color: #ffffff
+      line-height: 1.6;
+      color: #ffffff;
     }
+
+    /* Legend */
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.6rem;
       align-items: center;
-      font-size: 0.95rem;
-      color: rgba(17, 24, 39, 0.72);
+      list-style: none;
+      font-size: 0.9rem;
+      color: #374151;
     }
-    .legend span {
+    .legend li {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.65rem 0.95rem;
-      background: rgba(255, 255, 255, 0.85);
+      padding: 0.55rem 0.9rem;
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 999px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
     }
-    .legend strong {
-      width: 0.75rem;
-      height: 0.75rem;
+    .swatch {
       display: inline-block;
-      border-radius: 50%;
-      background: currentColor;
+      width: 1.1rem;
+      height: 0.8rem;
+      border-radius: 4px;
     }
-    .legend .current-indicator strong {
-      background: #a855f7;
+    .swatch-working { background: linear-gradient(to right, #a7f3d0, #10b981); }
+    .swatch-off { background: #f8fafc; border: 1px solid #cbd5e1; }
+    .swatch-lunch { background: repeating-linear-gradient(135deg, #fde68a 0 3px, #f59e0b 3px 6px); }
+    .swatch-now { width: 3px; height: 1rem; border-radius: 2px; background: #7c3aed; }
+    .swatch-dst { background: #fef08a; border: 1px solid #ca8a04; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: stretch;
+      margin-bottom: 1rem;
     }
-    .legend .working-indicator strong {
-      background: #10b981;
+    .column-details {
+      flex: 1 1 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.9rem 1.1rem;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      font-size: 0.9rem;
     }
-    .legend .off-indicator strong {
-      background: #d1d5db;
+    .details-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
     }
-    .legend .lunch-indicator strong {
-      background: #f59e0b;
+    .details-heading strong { font-size: 1rem; }
+    .details-tag {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
+    .details-tag.selected { background: #e0e7ff; color: #3730a3; }
+    .details-muted { color: #4b5563; }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .chip-label {
+      color: #4b5563;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-right: 0.15rem;
+    }
+    .chip {
+      display: inline-flex;
+      gap: 0.3rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #064e3b;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .chip small { font-weight: 500; color: #065f46; }
+    .chip.lunch-chip { background: #fef3c7; color: #78350f; }
+    .gap-warning {
+      color: #991b1b;
+      font-weight: 700;
+    }
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #4338ca;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      align-content: center;
+    }
+    .segmented {
+      display: inline-flex;
+      padding: 0.25rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+    }
+    .segmented button {
+      padding: 0.5rem 0.85rem;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .segmented button[aria-pressed="true"] {
+      background: white;
+      color: #3730a3;
+    }
+    .btn-ghost {
+      padding: 0.6rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      background: transparent;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Table */
     .table-wrapper {
-      background: rgba(255,255,255,0.96);
-      border-radius: 28px;
+      max-height: calc(100vh - 3rem);
+      background: rgba(255,255,255,0.97);
+      border-radius: 24px;
       box-shadow: 0 40px 100px rgba(15, 23, 42, 0.12);
-      overflow-x: auto;
-      overflow-y: hidden;
+      overflow: auto;
       border: 1px solid rgba(148, 163, 184, 0.16);
-      backdrop-filter: blur(14px);
     }
-    .table-wrapper::-webkit-scrollbar {
-      height: 10px;
-    }
+    .table-wrapper::-webkit-scrollbar { height: 10px; width: 10px; }
     .table-wrapper::-webkit-scrollbar-track {
       background: rgba(229, 231, 235, 0.45);
       border-radius: 999px;
@@ -136,89 +265,151 @@
       background: rgba(99, 102, 241, 0.8);
       border-radius: 999px;
     }
-    .table-wrapper::-webkit-scrollbar-thumb:hover {
-      background: rgba(79, 70, 229, 0.9);
-    }
     table {
       width: 100%;
-      border-collapse: collapse;
-      min-width: 1120px;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 1180px;
     }
     th, td {
-      padding: 14px 12px;
+      padding: 12px 4px;
       text-align: center;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      font-size: 0.92rem;
-      transition: background 0.2s ease;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.75rem;
     }
     th {
-      background: linear-gradient(180deg, rgba(99, 102, 241, 0.92), rgba(79, 70, 229, 0.95));
-      color: white;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      font-size: 0.84rem;
       position: sticky;
       top: 0;
-      z-index: 11;
+      z-index: 20;
+      background: #4f46e5;
+      color: white;
+      font-weight: 700;
+      font-size: 0.84rem;
     }
+    th.hour { padding: 0; }
     th:first-child {
-      position: sticky;
       left: 0;
-      z-index: 13;
-      background: linear-gradient(180deg, rgba(79, 70, 229, 0.98), rgba(99, 102, 241, 0.98));
+      z-index: 30;
+      padding: 10px 18px 10px 14px;
+      background: #4338ca;
+      text-align: left;
     }
-    th.current-hour {
-      background: #7c3aed;
+    .th-sub {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .hour-btn {
+      display: block;
+      width: 100%;
+      padding: 12px 2px;
+      border: none;
+      background: none;
+      color: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .now-tag {
+      display: block;
+      margin-top: 1px;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    th.current-hour { background: #6d28d9; }
+    th.column-hover { background: #4338ca; }
+    th.column-selected { background: #312e81; }
+    th.current-hour.column-selected { background: #4c1d95; }
+
+    tbody td,
+    tfoot td {
+      position: relative;
     }
     td:first-child {
       position: sticky;
       left: 0;
-      background: rgba(255,255,255,0.98);
-      font-weight: 700;
+      z-index: 10;
+      min-width: 220px;
+      max-width: 300px;
+      padding: 10px 14px;
+      background: #ffffff;
       text-align: left;
-      min-width: 240px;
-      max-width: 320px;
-      padding-right: 18px;
-      border-right: 1px solid rgba(148, 163, 184, 0.16);
-      cursor: pointer;
-      user-select: none;
-      z-index: 14;
+      border-right: 1px solid rgba(148, 163, 184, 0.2);
       box-shadow: inset -6px 0 8px -6px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
     }
-    td:first-child:hover {
-      background: rgba(249, 250, 251, 0.96);
+    .member {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .member-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
     }
     .member-name {
-      display: block;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
       letter-spacing: -0.01em;
-      margin-bottom: 0.2rem;
       color: #111827;
     }
     .member-subtitle {
       display: block;
-      font-size: 0.8rem;
-      color: #6b7280;
+      margin-top: 0.2rem;
+      font-size: 0.78rem;
+      color: #4b5563;
       font-weight: 500;
     }
     .member-country {
-      display: inline-block;
-      margin-top: 0.3rem;
-      color: #6b7280;
-      font-size: 0.75rem;
+      color: #4b5563;
+      font-size: 0.72rem;
       font-weight: 700;
     }
     .member-country.dst-country {
-      padding: 0.18rem 0.4rem;
+      padding: 0.12rem 0.4rem;
       border-radius: 5px;
       background: #fef08a;
       color: #713f12;
     }
-    .working {
+    .edited-tag {
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .edit-btn {
+      flex-shrink: 0;
+      padding: 0.3rem 0.55rem;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    tr:hover .edit-btn,
+    .edit-btn:focus-visible { opacity: 1; }
+    @media (hover: none) {
+      .edit-btn { opacity: 1; }
+    }
+
+    .cell-content {
       position: relative;
+      z-index: 1;
+    }
+    .working {
       overflow: hidden;
       color: #0f172a;
+      font-weight: 600;
       background: rgba(16, 185, 129, 0.08);
     }
     .working::before {
@@ -228,212 +419,296 @@
       bottom: 0;
       left: 0;
       width: var(--fill, 100%);
-      background: linear-gradient(to right, rgba(164, 243, 235, 0.92), rgba(16, 185, 129, 0.78));
+      background: linear-gradient(to right, rgba(167, 243, 208, 0.95), rgba(16, 185, 129, 0.85));
       z-index: 0;
     }
     .working.partial-start::before {
       left: auto;
       right: 0;
-      background: linear-gradient(to right, rgba(167, 243, 208, 0.95), rgba(16, 185, 129, 0.95));
-      transform-origin: right;
-    }
-    .working.partial-end::before {
-      left: 0;
-      right: auto;
-      background: linear-gradient(to right, rgba(167, 243, 208, 0.95), rgba(16, 185, 129, 0.95));
-      transform-origin: left;
-    }
-    .working .cell-content {
-      position: relative;
-      z-index: 1;
     }
     .lunch {
-      position: relative;
-      color: #92400e;
-      background: linear-gradient(135deg, rgba(253, 186, 116, 0.35), rgba(251, 191, 36, 0.18));
+      color: #78350f;
       font-weight: 700;
-    }
-    .lunch .cell-content {
-      position: relative;
-      z-index: 1;
+      background: repeating-linear-gradient(135deg, #fde68a 0 6px, #fcd34d 6px 12px);
     }
     .not-working {
-      background: rgba(248, 250, 252, 0.88);
-      color: #9ca3af;
+      background: #f8fafc;
+      color: #4b5563;
     }
-    .current-hour {
-      box-shadow: inset 3px 0 0 0 rgba(168, 85, 247, 0.95);
+    .not-working .cell-content {
+      opacity: 0;
+      transition: opacity 0.15s ease;
     }
-    tr:hover td:not(.lunch) {
-      background: rgba(15, 23, 42, 0.03);
+    tr:hover .not-working .cell-content,
+    .not-working.column-hover .cell-content,
+    .not-working.column-selected .cell-content {
+      opacity: 1;
     }
-    tr:hover td:first-child {
-      background: rgba(255,255,255,0.98);
+    tbody tr:hover td.not-working { background: #f1f5f9; }
+    tbody td.column-hover:not(.lunch) { background: #e0e7ff; }
+    tbody td.column-selected:not(.lunch) { background: #c7d2fe; }
+    tbody td.lunch.column-selected { box-shadow: inset 0 0 0 2px #4f46e5; }
+
+    td.current-hour::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-left: 2px solid rgba(124, 58, 237, 0.45);
+      border-right: 2px solid rgba(124, 58, 237, 0.45);
+      pointer-events: none;
+      z-index: 2;
     }
-    td.lunch:hover {
-      background: linear-gradient(135deg, rgba(253, 186, 116, 0.35), rgba(251, 191, 36, 0.18));
+    .now-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      margin-left: -1px;
+      background: #7c3aed;
+      pointer-events: none;
+      z-index: 3;
     }
-    th.column-hover,
-    td.column-hover {
-      background: rgba(99, 102, 241, 0.16) !important;
+
+    /* Coverage row */
+    tfoot td {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      border-top: 2px solid #c7d2fe;
+      border-bottom: none;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
-    th.column-selected,
-    td.column-selected {
-      background: rgba(99, 102, 241, 0.24) !important;
-      color: #111827;
+    tfoot td:first-child {
+      z-index: 30;
+      cursor: default;
     }
+    .coverage-0 { background: #fee2e2; color: #991b1b; }
+    .coverage-1 { background: #fef3c7; color: #92400e; }
+    .coverage-ok { background: #ecfdf5; color: #065f46; }
+    tfoot td.column-selected { box-shadow: inset 0 3px 0 #4f46e5; }
+
+    .table-note,
+    footer {
+      width: fit-content;
+      margin: 1rem auto 0;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #334155;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    footer { margin-top: 0.5rem; }
+
+    /* Modal */
     .modal {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       background: rgba(15, 23, 42, 0.5);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 1rem;
     }
-    .modal.active {
-      display: flex;
-    }
+    .modal.active { display: flex; }
     .modal-content {
       background: white;
       border-radius: 24px;
-      padding: 2.25rem;
+      padding: 2rem;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
       position: relative;
     }
     .close-btn {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: none;
+      top: 0.9rem;
+      right: 0.9rem;
+      width: 2.5rem;
+      height: 2.5rem;
       border: none;
-      font-size: 24px;
-      cursor: pointer;
-      color: #6b7280;
+      border-radius: 10px;
+      background: none;
+      font-size: 1.5rem;
+      color: #4b5563;
     }
-    .close-btn:hover {
-      color: #111827;
-    }
+    .close-btn:hover { background: #f3f4f6; color: #111827; }
     .modal-content h2 {
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.35rem;
+      padding-right: 2.5rem;
       color: #111827;
       font-size: 1.4rem;
     }
-    .form-group {
+    .modal-sub {
       margin-bottom: 1.5rem;
+      color: #4b5563;
+      font-size: 0.88rem;
     }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group { margin-bottom: 1.1rem; }
     .form-group label {
       display: block;
       font-size: 0.9rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
       color: #111827;
     }
     .form-group input {
       width: 100%;
-      padding: 0.85rem 1rem;
-      border: 1px solid #d1d5db;
-      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #9ca3af;
+      border-radius: 12px;
+      font: inherit;
       font-size: 0.95rem;
     }
-    .form-group input:focus {
+    .form-group input:focus-visible {
       outline: none;
-      border-color: #6366f1;
-      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+    }
+    .field-hint {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: 0.78rem;
+      color: #4b5563;
+    }
+    .utc-preview {
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      background: #f3f4f6;
+      color: #111827;
+      font-size: 0.85rem;
+    }
+    .form-error {
+      margin-top: 0.75rem;
+      color: #b91c1c;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .form-error:empty { display: none; }
+    .local-only-note {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: #4b5563;
     }
     .button-group {
       display: flex;
-      gap: 1rem;
-      margin-top: 2rem;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
     }
-    button {
+    .btn {
       flex: 1;
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
       border: none;
       border-radius: 14px;
       font-size: 0.95rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    button:hover {
-      transform: translateY(-1px);
+      transition: background 0.2s ease;
     }
     .btn-primary {
-      background: #6366f1;
-      color: white;
-      box-shadow: 0 18px 40px rgba(99, 102, 241, 0.18);
-    }
-    .btn-primary:hover {
       background: #4f46e5;
+      color: white;
     }
+    .btn-primary:hover { background: #4338ca; }
     .btn-secondary {
       background: #f3f4f6;
       color: #111827;
     }
-    .btn-secondary:hover {
-      background: #e5e7eb;
+    .btn-secondary:hover { background: #e5e7eb; }
+    .reset-member {
+      display: block;
+      margin: 1rem auto 0;
     }
-    footer {
-      padding: 1.5rem 0 0;
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 0.82rem;
-      text-align: center;
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.5rem 2rem; }
+      td:first-child { min-width: 160px; }
+      .member-subtitle { font-size: 0.72rem; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <nav class="tabs" aria-label="Support team sections">
-      <button class="tab-button active" type="button" data-tab="support" aria-selected="true">Support team</button>
-      <button class="tab-button" type="button" data-tab="technical" aria-selected="false">Technical support team</button>
-      <button class="tab-button" type="button" data-tab="operations" aria-selected="false">Support operations team</button>
-      <button class="tab-button" type="button" data-tab="incident" aria-selected="false">Incident Specialists</button>
-    </nav>
-    <div class="hero">
+    <div class="tabs" role="tablist" aria-label="Team">
+      <button class="tab-button active" type="button" role="tab" id="tab-support" data-tab="support" aria-selected="true" aria-controls="schedulePanel">Support team</button>
+      <button class="tab-button" type="button" role="tab" id="tab-technical" data-tab="technical" aria-selected="false" aria-controls="schedulePanel" tabindex="-1">Technical support team</button>
+      <button class="tab-button" type="button" role="tab" id="tab-operations" data-tab="operations" aria-selected="false" aria-controls="schedulePanel" tabindex="-1">Support operations team</button>
+      <button class="tab-button" type="button" role="tab" id="tab-incident" data-tab="incident" aria-selected="false" aria-controls="schedulePanel" tabindex="-1">Incident specialists</button>
+    </div>
+
+    <header class="hero">
       <div>
         <div class="view-label">Current view</div>
         <h1 id="viewTitle">Support team</h1>
-        <p id="viewDescription">See your team’s time zones in a clean, modern schedule view. Each row shows a member’s local hours and work window, with the current UTC column highlighted.</p>
+        <p id="viewDescription"></p>
       </div>
-      <div class="legend">
-        <span class="working-indicator"><strong></strong> Working hours</span>
-        <span class="off-indicator"><strong></strong> Out of work</span>
-        <span class="lunch-indicator"><strong></strong> Lunch break</span>
-        <span class="current-indicator"><strong></strong> Current time (UTC)</span>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="swatch swatch-working" aria-hidden="true"></span> Working hours</li>
+        <li><span class="swatch swatch-off" aria-hidden="true"></span> Off</li>
+        <li><span class="swatch swatch-lunch" aria-hidden="true"></span> Lunch break</li>
+        <li><span class="swatch swatch-now" aria-hidden="true"></span> Now</li>
+        <li><span class="swatch swatch-dst" aria-hidden="true"></span> Observes daylight saving</li>
+      </ul>
+    </header>
+
+    <div class="toolbar">
+      <section class="column-details" id="columnDetails" aria-label="Who is on shift"></section>
+      <div class="toolbar-controls">
+        <div class="segmented" role="group" aria-label="Show column hours in">
+          <button type="button" data-time-mode="utc" aria-pressed="true">UTC</button>
+          <button type="button" data-time-mode="local" aria-pressed="false" id="localModeButton">My time</button>
+        </div>
+        <button type="button" class="btn-ghost" id="resetView" hidden>Reset my edits</button>
       </div>
     </div>
-    <div class="table-wrapper">
+
+    <div class="table-wrapper" id="schedulePanel" role="tabpanel" aria-labelledby="tab-support" tabindex="0">
       <table id="table"></table>
     </div>
+    <p class="table-note">Edits are saved only in this browser. Teammates see the default schedule.</p>
     <footer>Developed by Renata Farago</footer>
   </div>
 
-  <div class="modal" id="modal">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal()">&times;</button>
-      <h2>Edit <span id="modalName"></span></h2>
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalZone">
+      <button class="close-btn" type="button" aria-label="Close" data-close>&times;</button>
+      <h2 id="modalTitle">Edit <span id="modalName"></span></h2>
+      <p class="modal-sub" id="modalZone"></p>
 
-      <div class="form-group">
-        <label>Start time (UTC)</label>
-        <input type="number" id="editStart" step="0.01">
-      </div>
+      <form id="editForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editStart">Shift starts</label>
+            <input type="time" id="editStart" required>
+          </div>
+          <div class="form-group">
+            <label for="editEnd">Shift ends</label>
+            <input type="time" id="editEnd" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editLunch">Lunch starts</label>
+          <input type="time" id="editLunch" aria-describedby="lunchHint">
+          <span class="field-hint" id="lunchHint">Shown as a one-hour block. Defaults to 4 hours after the shift starts.</span>
+        </div>
 
-      <div class="form-group">
-        <label>End time (UTC)</label>
-        <input type="number" id="editEnd" step="0.01">
-      </div>
+        <p class="utc-preview" id="utcPreview" aria-live="polite"></p>
+        <p class="form-error" id="formError" role="alert"></p>
+        <p class="local-only-note">Changes are saved only in this browser. Teammates won’t see them.</p>
 
-      <div class="button-group">
-        <button class="btn-primary" onclick="saveEdit()">Save</button>
-        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
-      </div>
+        <div class="button-group">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+        </div>
+        <button type="button" class="btn-link reset-member" id="resetMember">Reset to default hours</button>
+      </form>
     </div>
   </div>
 
@@ -441,7 +716,9 @@
     const WORK_DAY_HOURS = 7 + 40/60;
     const LUNCH_HOUR = 1;
     const TOTAL_SHIFT_HOURS = WORK_DAY_HOURS + LUNCH_HOUR;
+    const EPSILON = 1 / 120; // 30 seconds
 
+    // Default schedules. start/end are UTC hours; end may be past midnight (e.g. 26.5 or 2.5).
     const data = [
       { name: 'Mitali', country: 'India', timeZone: 'Asia/Kolkata', start: 2, end: 2 + TOTAL_SHIFT_HOURS },
       { name: 'Ranjana', country: 'India', timeZone: 'Asia/Kolkata', start: 2 + 41/60, end: 2 + 41/60 + TOTAL_SHIFT_HOURS },
@@ -458,28 +735,46 @@
       { name: 'Marci', country: 'Costa Rica', timeZone: 'America/Costa_Rica', start: 15, end: 15 + TOTAL_SHIFT_HOURS },
       { name: 'Marco', country: 'Costa Rica', timeZone: 'America/Costa_Rica', start: 18, end: 2 + 40/60 }
     ];
-    const technicalTeamMembers = new Set(['Mitali', 'Ranjana', 'Aleksandar', 'Renata', 'Juan', 'Hannes', 'João', 'Marco', 'Everton']);
-    const technicalData = data
-      .filter(member => technicalTeamMembers.has(member.name))
-      .map(member => ({ ...member }));
-    const operationsData = [
-      { name: 'Luca', country: 'Ireland', timeZone: 'Europe/Dublin', start: 4, end: 4 + TOTAL_SHIFT_HOURS },
-      { name: 'Tamara', country: 'Serbia', timeZone: 'Europe/Belgrade', start: 7, end: 7 + TOTAL_SHIFT_HOURS },
-      { name: 'Fede', country: 'Argentina', timeZone: 'America/Argentina/Buenos_Aires', start: 12, end: 20 + 40/60 },
-      { name: 'Cesar', country: 'Costa Rica', timeZone: 'America/Costa_Rica', start: 13, end: 13 + TOTAL_SHIFT_HOURS },
-      { name: 'Marci', country: 'Costa Rica', timeZone: 'America/Costa_Rica', start: 15, end: 15 + TOTAL_SHIFT_HOURS }
-    ];
-    const incidentTeamMembers = new Set(['Mitali', 'Ranjana', 'Aleksandar', 'Tamara', 'Juan', 'Cesar', 'João', 'Marco', 'Marci']);
-    const incidentData = data
-      .filter(member => incidentTeamMembers.has(member.name))
-      .map(member => ({ ...member }));
+    const pickMembers = (names) => data.filter(member => names.includes(member.name)).map(member => ({ ...member }));
+    const technicalData = pickMembers(['Mitali', 'Ranjana', 'Aleksandar', 'Renata', 'Hannes', 'João', 'Marco', 'Everton']);
+    const operationsData = pickMembers(['Luca', 'Tamara', 'Fede', 'Cesar', 'Marci']);
+    const incidentData = pickMembers(['Mitali', 'Ranjana', 'Aleksandar', 'Tamara', 'Cesar', 'João', 'Marco', 'Marci']);
 
-    const STORAGE_KEY = 'teamSchedule';
-    const TECHNICAL_STORAGE_KEY = 'technicalTeamSchedule';
-    const OPERATIONS_STORAGE_KEY = 'operationsTeamSchedule';
-    const INCIDENT_STORAGE_KEY = 'incidentSpecialistsSchedule';
-    const STORAGE_VERSION = 28;
-    const daylightSavingCountries = new Set(['Ireland', 'Serbia', 'Portugal']);
+    const teams = {
+      support: {
+        title: 'Support team',
+        description: 'Who’s on shift across the whole support team, hour by hour.',
+        route: '/',
+        storageKey: 'teamSchedule',
+        defaults: data
+      },
+      technical: {
+        title: 'Technical support team',
+        description: 'Who’s on shift in technical support, hour by hour.',
+        route: '/technical-sup-team',
+        storageKey: 'technicalTeamSchedule',
+        defaults: technicalData
+      },
+      operations: {
+        title: 'Support operations team',
+        description: 'Who’s on shift in support operations, hour by hour.',
+        route: '/support-ops',
+        storageKey: 'operationsTeamSchedule',
+        defaults: operationsData
+      },
+      incident: {
+        title: 'Incident specialists',
+        description: 'Who’s on shift among incident specialists, hour by hour.',
+        route: '/incident-specialists',
+        storageKey: 'incidentSpecialistsSchedule',
+        defaults: incidentData
+      }
+    };
+
+    // Storage holds only the members someone edited in this browser: { version, overrides: { name: { start, end, lunchStart? } } }.
+    const STORAGE_VERSION = 29;
+    const LEGACY_STORAGE_VERSION = 28;
+    // Defaults from before the October 2026 update; legacy saved copies matching these are not real edits.
     const previousDefaultSchedules = new Map([
       ['Mitali', [3, 3 + TOTAL_SHIFT_HOURS]],
       ['Ranjana', [3 + 41/60, 3 + 41/60 + TOTAL_SHIFT_HOURS]],
@@ -493,131 +788,44 @@
       ['João', [15, 15 + TOTAL_SHIFT_HOURS]]
     ]);
 
-    function loadTeamData(storageKey = STORAGE_KEY, fallback = data) {
-      try {
-        const raw = localStorage.getItem(storageKey);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        if (!parsed || parsed.version !== STORAGE_VERSION || !Array.isArray(parsed.members)) {
-          return fallback;
-        }
-        const fallbackMembers = new Map(fallback.map(member => [member.name, member]));
-        const fallbackIndexes = new Map(fallback.map((member, index) => [member.name, index]));
-        return parsed.members
-          .filter(member => fallbackMembers.has(member.name))
-          .map(member => {
-            const defaultMember = fallbackMembers.get(member.name);
-            const mergedMember = { ...defaultMember, ...member, timeZone: defaultMember.timeZone };
-            const previousSchedule = previousDefaultSchedules.get(member.name);
-            const hasPreviousDefaultSchedule = previousSchedule
-              && Math.abs(member.start - previousSchedule[0]) < 1e-8
-              && Math.abs(member.end - previousSchedule[1]) < 1e-8;
-            return member.name === 'Hannes' || hasPreviousDefaultSchedule
-              ? { ...mergedMember, start: defaultMember.start, end: defaultMember.end }
-              : mergedMember;
-          })
-          .sort((a, b) => a.start - b.start
-            || (fallbackIndexes.get(a.name) ?? Number.MAX_SAFE_INTEGER)
-              - (fallbackIndexes.get(b.name) ?? Number.MAX_SAFE_INTEGER));
-      } catch (error) {
-        return fallback;
-      }
-    }
-
-    function saveTeamData() {
-      const storageKey = activeTab === 'operations'
-        ? OPERATIONS_STORAGE_KEY
-        : activeTab === 'technical'
-          ? TECHNICAL_STORAGE_KEY
-          : activeTab === 'incident'
-            ? INCIDENT_STORAGE_KEY
-            : STORAGE_KEY;
-      localStorage.setItem(storageKey, JSON.stringify({ version: STORAGE_VERSION, members: teamData }));
-    }
-
-    let teamData = loadTeamData();
-    let editingIndex = -1;
     let activeTab = 'support';
-    const routeByTab = {
-      support: '/',
-      technical: '/technical-sup-team',
-      operations: '/support-ops',
-      incident: '/incident-specialists'
-    };
+    let teamData = [];
+    let selectedColumn = null;
+    let hoveredColumn = null;
+    let editingName = null;
+    let lastFocused = null;
+    let timeMode = safeStorageGet('timeMode') === 'local' ? 'local' : 'utc';
 
-    const viewDetails = {
-      support: {
-        title: 'Support team',
-        description: 'See your team’s time zones in a clean, modern schedule view. Each row shows a member’s local hours and work window, with the current UTC column highlighted.'
-      },
-      technical: {
-        title: 'Technical support team',
-        description: 'Coordinate technical support coverage across the team’s time zones and working hours.'
-      },
-      operations: {
-        title: 'Support operations team',
-        description: 'Coordinate support operations coverage across the team’s time zones and working hours.'
-      },
-      incident: {
-        title: 'Incident Specialists',
-        description: 'Monitor incident specialist coverage across critical response hours and time zones.'
-      }
-    };
-
-    function getTabFromPath(currentPath) {
-      const normalizedPath = (currentPath || '/').replace(/\/+$/, '') || '/';
-      if (normalizedPath === '/technical-sup-team') return 'technical';
-      if (normalizedPath === '/support-ops') return 'operations';
-      if (normalizedPath === '/incident-specialists') return 'incident';
-      return 'support';
-    }
-
-    function updateRoute(tabName) {
-      const nextPath = routeByTab[tabName] || '/';
-      const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
-      if (currentPath !== nextPath) {
-        window.history.pushState({ tab: tabName }, '', nextPath);
-      }
-    }
-
-    function switchTab(tabName) {
-      const details = viewDetails[tabName] || viewDetails.support;
-      saveTeamData();
-      activeTab = tabName;
-      teamData = activeTab === 'operations'
-        ? loadTeamData(OPERATIONS_STORAGE_KEY, operationsData)
-        : activeTab === 'technical'
-          ? loadTeamData(TECHNICAL_STORAGE_KEY, technicalData)
-          : activeTab === 'incident'
-            ? loadTeamData(INCIDENT_STORAGE_KEY, incidentData)
-            : loadTeamData();
-      updateRoute(tabName);
-      document.getElementById('viewTitle').textContent = details.title;
-      document.getElementById('viewDescription').textContent = details.description;
-      document.querySelectorAll('.tab-button').forEach((button) => {
-        const isActive = button.dataset.tab === tabName;
-        button.classList.toggle('active', isActive);
-        button.setAttribute('aria-selected', String(isActive));
-      });
-      render();
-    }
-
-    function getDisplayedMemberName(member) {
-      if (activeTab !== 'support') return member.name;
-      return member.name;
-    }
+    /* ---------- Time helpers ---------- */
 
     function normalizeHour(hour) {
       return ((hour % 24) + 24) % 24;
     }
 
+    function near(a, b) {
+      return Math.abs(a - b) < EPSILON;
+    }
+
+    function pad(value) {
+      return value.toString().padStart(2, '0');
+    }
+
     function formatHour(hour) {
-      const normalized = normalizeHour(hour);
-      const totalMinutes = Math.round((normalized % 1) * 60) + Math.floor(normalized) * 60;
-      const fixedMinutes = ((totalMinutes % 1440) + 1440) % 1440;
-      const displayHour = Math.floor(fixedMinutes / 60);
-      const displayMinutes = fixedMinutes % 60;
-      return `${displayHour.toString().padStart(2, '0')}:${displayMinutes.toString().padStart(2, '0')}`;
+      const totalMinutes = Math.round(normalizeHour(hour) * 60) % 1440;
+      return `${pad(Math.floor(totalMinutes / 60))}:${pad(totalMinutes % 60)}`;
+    }
+
+    function parseTime(value) {
+      const match = /^(\d{1,2}):(\d{2})/.exec(value || '');
+      if (!match) return NaN;
+      return Number(match[1]) + Number(match[2]) / 60;
+    }
+
+    function formatDuration(hours) {
+      const totalMinutes = Math.round(hours * 60);
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      return m ? `${h}h ${m}m` : `${h}h`;
     }
 
     function getUtcOffset(timeZone, date = new Date()) {
@@ -634,182 +842,632 @@
 
     function formatUtcOffset(offset) {
       const totalMinutes = Math.round(Math.abs(offset) * 60);
-      const hours = Math.floor(totalMinutes / 60).toString().padStart(2, '0');
-      const minutes = (totalMinutes % 60).toString().padStart(2, '0');
       const sign = offset >= 0 ? '+' : '-';
-      return `UTC${sign}${hours}:${minutes}`;
+      return `UTC${sign}${pad(Math.floor(totalMinutes / 60))}:${pad(totalMinutes % 60)}`;
     }
 
-    function getHourOverlap(member, hour) {
-      const slotStart = hour;
-      const slotEnd = hour + 1;
-
-      if (member.start <= member.end) {
-        return Math.max(0, Math.min(slotEnd, member.end) - Math.max(slotStart, member.start));
+    const dstCache = new Map();
+    function observesDst(timeZone) {
+      if (!dstCache.has(timeZone)) {
+        const year = new Date().getUTCFullYear();
+        const january = getUtcOffset(timeZone, new Date(Date.UTC(year, 0, 1)));
+        const july = getUtcOffset(timeZone, new Date(Date.UTC(year, 6, 1)));
+        dstCache.set(timeZone, january !== july);
       }
-
-      const firstPart = Math.max(0, Math.min(slotEnd, 24) - Math.max(slotStart, member.start));
-      const secondPart = Math.max(0, Math.min(slotEnd, member.end) - Math.max(slotStart, 0));
-      return firstPart + secondPart;
+      return dstCache.get(timeZone);
     }
 
-    let selectedColumn = null;
-
-    function clearColumnHover() {
-      document.querySelectorAll('#table .column-hover').forEach(cell => cell.classList.remove('column-hover'));
+    function viewerOffset(date = new Date()) {
+      return -date.getTimezoneOffset() / 60;
     }
 
-    function setColumnHover(index) {
-      clearColumnHover();
-      document.querySelectorAll(`#table [data-col='${index}']`).forEach(cell => cell.classList.add('column-hover'));
+    function viewerZoneName(date = new Date()) {
+      return new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' })
+        .formatToParts(date).find(part => part.type === 'timeZoneName')?.value || 'local';
     }
 
-    function clearColumnSelected() {
-      document.querySelectorAll('#table .column-selected').forEach(cell => cell.classList.remove('column-selected'));
+    // Formats a UTC hour in the currently chosen column mode (UTC or the viewer's own time).
+    function displayTime(utcHour) {
+      return formatHour(timeMode === 'utc' ? utcHour : utcHour + viewerOffset());
     }
 
-    function setColumnSelected(index) {
-      selectedColumn = index;
-      clearColumnSelected();
-      document.querySelectorAll(`#table [data-col='${index}']`).forEach(cell => cell.classList.add('column-selected'));
+    function shiftDuration(member) {
+      const duration = normalizeHour(member.end - member.start);
+      return duration === 0 ? 24 : duration;
+    }
+
+    function overlapWithHour(start, duration, hour) {
+      let total = 0;
+      for (const shift of [0, -24]) {
+        const s = start + shift;
+        total += Math.max(0, Math.min(hour + 1, s + duration) - Math.max(hour, s));
+      }
+      return Math.min(1, total);
+    }
+
+    /* ---------- Storage ---------- */
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (error) { return null; }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (error) { /* storage unavailable: edits last for this page view only */ }
+    }
+
+    function matchesDefault(schedule, defaultMember) {
+      return near(normalizeHour(schedule.start), normalizeHour(defaultMember.start))
+        && near(shiftDuration(schedule), shiftDuration(defaultMember))
+        && !Number.isFinite(schedule.lunchStart);
+    }
+
+    function readOverrides(tab) {
+      const { storageKey, defaults } = teams[tab];
+      const defaultsByName = new Map(defaults.map(member => [member.name, member]));
+      try {
+        const parsed = JSON.parse(safeStorageGet(storageKey) || 'null');
+        if (!parsed) return {};
+        const overrides = {};
+
+        if (parsed.version === STORAGE_VERSION && parsed.overrides && typeof parsed.overrides === 'object') {
+          for (const [name, value] of Object.entries(parsed.overrides)) {
+            if (!defaultsByName.has(name) || !Number.isFinite(value?.start) || !Number.isFinite(value?.end)) continue;
+            overrides[name] = { start: value.start, end: value.end };
+            if (Number.isFinite(value.lunchStart)) overrides[name].lunchStart = value.lunchStart;
+          }
+          return overrides;
+        }
+
+        // Migrate the old format, which stored every member (edited or not).
+        if (parsed.version === LEGACY_STORAGE_VERSION && Array.isArray(parsed.members)) {
+          for (const member of parsed.members) {
+            const defaultMember = defaultsByName.get(member?.name);
+            if (!defaultMember || !Number.isFinite(member.start) || !Number.isFinite(member.end)) continue;
+            // The old version always showed Hannes's default, so a saved value for her was never visible.
+            if (member.name === 'Hannes') continue;
+            const previous = previousDefaultSchedules.get(member.name);
+            const isPreviousDefault = previous && near(member.start, previous[0]) && near(member.end, previous[1]);
+            if (isPreviousDefault || matchesDefault(member, defaultMember)) continue;
+            overrides[member.name] = { start: member.start, end: member.end };
+          }
+          writeOverrides(tab, overrides);
+          return overrides;
+        }
+      } catch (error) { /* ignore corrupt storage */ }
+      return {};
+    }
+
+    function writeOverrides(tab, overrides) {
+      const value = Object.keys(overrides).length
+        ? JSON.stringify({ version: STORAGE_VERSION, overrides })
+        : null;
+      safeStorageSet(teams[tab].storageKey, value);
+    }
+
+    function loadTeam(tab) {
+      const { defaults } = teams[tab];
+      const overrides = readOverrides(tab);
+      const indexes = new Map(defaults.map((member, index) => [member.name, index]));
+      return defaults
+        .map(member => ({ ...member, ...overrides[member.name], isCustom: Boolean(overrides[member.name]) }))
+        .sort((a, b) => normalizeHour(a.start) - normalizeHour(b.start)
+          || indexes.get(a.name) - indexes.get(b.name));
+    }
+
+    /* ---------- Model ---------- */
+
+    function describeMember(member, now) {
+      const offset = getUtcOffset(member.timeZone, now);
+      const start = normalizeHour(member.start);
+      const duration = shiftDuration(member);
+      const endUtc = normalizeHour(start + duration);
+      const startLocal = normalizeHour(start + offset);
+      const endLocal = normalizeHour(start + duration + offset);
+      const lunchLocal = Number.isFinite(member.lunchStart)
+        ? normalizeHour(member.lunchStart)
+        : normalizeHour(startLocal + 4);
+      const lunchCell = Math.floor(normalizeHour(lunchLocal - offset));
+
+      const hours = [];
+      for (let h = 0; h < 24; h++) {
+        const overlap = overlapWithHour(start, duration, h);
+        const isWorking = overlap > 1e-9;
+        hours.push({
+          overlap,
+          isWorking,
+          isLunch: isWorking && h === lunchCell,
+          startsHere: start >= h && start < h + 1,
+          endsHere: (endUtc > h && endUtc <= h + 1) || (endUtc === 0 && h === 23)
+        });
+      }
+      return { member, offset, start, duration, endUtc, startLocal, endLocal, lunchLocal, lunchCell, hours };
+    }
+
+    // Fewest and most people on shift (excluding lunch) during an hour, sampled every 10 minutes.
+    function coverageForHour(rows, hour) {
+      let min = Infinity;
+      let max = 0;
+      for (let k = 0; k < 6; k++) {
+        const t = hour + (k + 0.5) / 6;
+        const count = rows.filter(row => row.lunchCell !== hour
+          && normalizeHour(t - row.start) < row.duration).length;
+        min = Math.min(min, count);
+        max = Math.max(max, count);
+      }
+      return { min, max };
+    }
+
+    /* ---------- Rendering ---------- */
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function hourLabel(hour) {
+      if (timeMode === 'utc') return pad(hour);
+      const local = normalizeHour(hour + viewerOffset());
+      return Number.isInteger(local) ? pad(local) : formatHour(local);
     }
 
     function render() {
       const table = document.getElementById('table');
-      table.innerHTML = '';
+      const now = new Date();
+      const currentUtcHour = now.getUTCHours();
+      const minuteFraction = (now.getUTCMinutes() + now.getUTCSeconds() / 60) / 60;
+      const rows = teamData.map(member => describeMember(member, now));
+
+      const columnModeText = timeMode === 'utc'
+        ? 'Columns: UTC hours'
+        : `Columns: your time (${viewerZoneName(now)})`;
 
       // Header
+      const thead = document.createElement('thead');
       const headerRow = document.createElement('tr');
       const headerName = document.createElement('th');
-      headerName.textContent = 'Member';
+      headerName.scope = 'col';
+      headerName.innerHTML = `Member<span class="th-sub">${escapeHtml(columnModeText)} · cells: their local time</span>`;
       headerRow.appendChild(headerName);
-      const currentUtcHour = new Date().getUTCHours();
 
       for (let h = 0; h < 24; h++) {
         const th = document.createElement('th');
-        th.textContent = h.toString().padStart(2, '0');
+        th.scope = 'col';
+        th.className = 'hour';
         th.dataset.col = h;
-        if (h === currentUtcHour) th.classList.add('current-hour');
-        th.addEventListener('mouseenter', () => setColumnHover(h));
-        th.addEventListener('mouseleave', clearColumnHover);
-        th.addEventListener('click', () => setColumnSelected(h));
+        const isCurrent = h === currentUtcHour;
+        if (isCurrent) th.classList.add('current-hour');
+        if (h === selectedColumn) th.classList.add('column-selected');
+        if (h === hoveredColumn) th.classList.add('column-hover');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'hour-btn';
+        button.dataset.col = h;
+        button.setAttribute('aria-pressed', String(h === selectedColumn));
+        button.setAttribute('aria-label', `${pad(h)}:00 UTC${isCurrent ? ', current hour' : ''}. Show who is on shift`);
+        button.innerHTML = `${hourLabel(h)}${isCurrent ? '<span class="now-tag" aria-hidden="true">Now</span>' : ''}`;
+        th.appendChild(button);
         headerRow.appendChild(th);
       }
-      table.appendChild(headerRow);
+      thead.appendChild(headerRow);
 
-      // Data rows
-      teamData.forEach((member, idx) => {
-        const row = document.createElement('tr');
-
+      // Member rows
+      const tbody = document.createElement('tbody');
+      rows.forEach((row, idx) => {
+        const { member, offset } = row;
+        const tr = document.createElement('tr');
         const nameCell = document.createElement('td');
-        const offset = getUtcOffset(member.timeZone);
-        const startLocal = normalizeHour(member.start + offset);
-        const endLocal = normalizeHour(member.end + offset);
-        const startStr = formatHour(startLocal);
-        const endStr = formatHour(endLocal);
-        const formattedOffset = formatUtcOffset(offset);
-
+        nameCell.dataset.edit = member.name;
+        const dst = observesDst(member.timeZone);
         nameCell.innerHTML = `
-          <span class="member-name">${getDisplayedMemberName(member)}</span>
-          <span class="member-subtitle">${formattedOffset} · ${startStr} – ${endStr}</span>
-          <span class="member-country${daylightSavingCountries.has(member.country) ? ' dst-country' : ''}"${daylightSavingCountries.has(member.country) ? ' title="This country observes daylight saving time"' : ''}>${member.country}</span>
-        `;
-        nameCell.onclick = () => openModal(idx);
-        row.appendChild(nameCell);
-
-        const lunchStart = Number.isFinite(member.start) ? normalizeHour(startLocal + 4) : null;
-        const lunchHour = lunchStart !== null ? Math.floor(lunchStart) : null;
+          <div class="member">
+            <div>
+              <div class="member-main">
+                <span class="member-name">${escapeHtml(member.name)}</span>
+                <span class="member-country${dst ? ' dst-country' : ''}"${dst ? ' title="Observes daylight saving time: the UTC offset changes during the year"' : ''}>${escapeHtml(member.country)}${dst ? '<span class="sr-only"> (observes daylight saving time)</span>' : ''}</span>
+                ${member.isCustom ? '<span class="edited-tag" title="Edited in this browser only">Edited</span>' : ''}
+              </div>
+              <span class="member-subtitle">${formatUtcOffset(offset)} · ${formatHour(row.startLocal)}–${formatHour(row.endLocal)} local</span>
+            </div>
+            <button type="button" class="edit-btn" data-edit="${escapeHtml(member.name)}" aria-label="Edit ${escapeHtml(member.name)}’s hours">Edit</button>
+          </div>`;
+        tr.appendChild(nameCell);
 
         for (let h = 0; h < 24; h++) {
+          const slot = row.hours[h];
           const cell = document.createElement('td');
-          const slotStart = h + offset;
-          const localHour = normalizeHour(slotStart);
-          const overlap = getHourOverlap({ start: startLocal, end: endLocal }, localHour);
-          const isWorking = overlap > 0;
-          const fillPct = Math.min(100, Math.max(0, overlap * 100));
-          const isLunch = lunchHour !== null && Math.floor(localHour) === lunchHour && isWorking;
+          cell.dataset.col = h;
+          const localStart = formatHour(h + offset);
+          let status;
 
-          if (isLunch) {
+          if (slot.isLunch) {
             cell.classList.add('lunch');
-            cell.setAttribute('title', 'Lunch break');
-          } else if (isWorking) {
+            status = 'lunch break';
+            cell.title = `${member.name}: lunch break · ${localStart}–${formatHour(h + 1 + offset)} local`;
+          } else if (slot.isWorking) {
             cell.classList.add('working');
-            cell.style.setProperty('--fill', `${fillPct}%`);
-
-            const slotEnd = localHour + 1;
-            const startBoundary = startLocal >= localHour && startLocal < slotEnd;
-            const endBoundary = endLocal > localHour && endLocal <= slotEnd;
-
-            if (startBoundary && !endBoundary) {
-              cell.classList.add('partial-start');
-            } else if (endBoundary && !startBoundary) {
-              cell.classList.add('partial-end');
+            status = 'working';
+            cell.style.setProperty('--fill', `${Math.round(slot.overlap * 100)}%`);
+            let detail = '';
+            if (slot.overlap < 1 - 1e-9) {
+              if (slot.startsHere && !slot.endsHere) {
+                cell.classList.add('partial-start');
+                detail = ` · starts ${formatHour(row.startLocal)}`;
+              } else if (slot.endsHere) {
+                cell.classList.add('partial-end');
+                detail = ` · ends ${formatHour(row.endLocal)}`;
+              }
             }
+            cell.title = `${member.name}: working · ${localStart} local (${pad(h)}:00 UTC)${detail}`;
           } else {
             cell.classList.add('not-working');
+            status = 'off';
+            cell.title = `${member.name}: off · ${localStart} local`;
           }
 
-          const displayHour = formatHour(localHour);
+          if (h === currentUtcHour) cell.classList.add('current-hour');
+          if (h === selectedColumn) cell.classList.add('column-selected');
+          if (h === hoveredColumn) cell.classList.add('column-hover');
+
           const content = document.createElement('span');
           content.className = 'cell-content';
-          content.textContent = isLunch ? '🍴' : displayHour;
+          content.innerHTML = `${localStart}<span class="sr-only">, ${status}</span>`;
           cell.appendChild(content);
-          cell.style.fontSize = isLunch ? '1rem' : '11px';
-          cell.dataset.col = h;
-          cell.addEventListener('mouseenter', () => setColumnHover(h));
-          cell.addEventListener('mouseleave', clearColumnHover);
-          cell.addEventListener('click', () => setColumnSelected(h));
 
-          row.appendChild(cell);
+          if (h === currentUtcHour) {
+            const line = document.createElement('span');
+            line.className = 'now-line';
+            line.setAttribute('aria-hidden', 'true');
+            line.style.left = `${minuteFraction * 100}%`;
+            cell.appendChild(line);
+          }
+          tr.appendChild(cell);
         }
-
-        table.appendChild(row);
+        tbody.appendChild(tr);
       });
 
-      saveTeamData();
+      // Coverage row
+      const tfoot = document.createElement('tfoot');
+      const coverageRow = document.createElement('tr');
+      const coverageLabel = document.createElement('td');
+      coverageLabel.innerHTML = '<span class="member-name">On shift</span><span class="member-subtitle">Fewest people during each hour</span>';
+      coverageRow.appendChild(coverageLabel);
+      for (let h = 0; h < 24; h++) {
+        const { min, max } = coverageForHour(rows, h);
+        const cell = document.createElement('td');
+        cell.dataset.col = h;
+        cell.className = min === 0 ? 'coverage-0' : min === 1 ? 'coverage-1' : 'coverage-ok';
+        if (h === currentUtcHour) cell.classList.add('current-hour');
+        if (h === selectedColumn) cell.classList.add('column-selected');
+        cell.textContent = min === max ? String(min) : `${min}–${max}`;
+        cell.title = min === max
+          ? `${min} ${min === 1 ? 'person' : 'people'} on shift (not counting lunch)`
+          : `Between ${min} and ${max} people on shift during this hour (not counting lunch)`;
+        if (min === 0) cell.title += ': coverage gap';
+        coverageRow.appendChild(cell);
+      }
+      tfoot.appendChild(coverageRow);
+
+      const caption = document.createElement('caption');
+      caption.className = 'sr-only';
+      caption.textContent = `${teams[activeTab].title}: working hours per UTC hour, with each member's local time in the cells`;
+
+      table.replaceChildren(caption, thead, tbody, tfoot);
+      renderColumnDetails(rows, currentUtcHour);
+      document.getElementById('resetView').hidden = !teamData.some(member => member.isCustom);
     }
 
-    function openModal(idx) {
-      editingIndex = idx;
-      const member = teamData[idx];
-      document.getElementById('modalName').textContent = getDisplayedMemberName(member);
-      document.getElementById('editStart').value = member.start;
-      document.getElementById('editEnd').value = member.end;
-      document.getElementById('modal').classList.add('active');
+    function renderColumnDetails(rows, currentUtcHour) {
+      const panel = document.getElementById('columnDetails');
+      const h = selectedColumn ?? currentUtcHour;
+      const isCurrent = h === currentUtcHour;
+      const onShift = rows.filter(row => row.hours[h].isWorking && !row.hours[h].isLunch);
+      const atLunch = rows.filter(row => row.hours[h].isLunch);
+      const modeSuffix = timeMode === 'utc' ? ' UTC' : ` ${viewerZoneName()}`;
+
+      const chip = (row, className = 'chip') => {
+        const slot = row.hours[h];
+        let note = '';
+        if (!slot.isLunch && slot.overlap < 1 - 1e-9) {
+          note = slot.startsHere && !slot.endsHere
+            ? ` <small>from ${displayTime(row.start)}</small>`
+            : ` <small>until ${displayTime(row.endUtc)}</small>`;
+        }
+        return `<span class="${className}">${escapeHtml(row.member.name)}${note}</span>`;
+      };
+
+      const tag = isCurrent
+        ? '<span class="details-tag">Now</span>'
+        : '<span class="details-tag selected">Selected hour</span>';
+      const hint = selectedColumn === null
+        ? '<span class="details-muted">Click an hour to check another time.</span>'
+        : `<button type="button" class="btn-link" data-clear-column>${isCurrent ? 'Clear selection' : 'Back to now'}</button>`;
+
+      let body;
+      if (onShift.length === 0) {
+        body = `<p class="gap-warning">No one on shift: coverage gap.</p>`;
+      } else {
+        body = `<div class="chip-list"><span class="chip-label">${onShift.length} on shift</span>${onShift.map(row => chip(row)).join('')}</div>`;
+      }
+      if (atLunch.length) {
+        body += `<div class="chip-list"><span class="chip-label">At lunch</span>${atLunch.map(row => chip(row, 'chip lunch-chip')).join('')}</div>`;
+      }
+
+      panel.innerHTML = `
+        <div class="details-heading">
+          ${tag}
+          <strong>${displayTime(h)}–${displayTime(h + 1)}${escapeHtml(modeSuffix)}</strong>
+          ${hint}
+        </div>
+        ${body}`;
+    }
+
+    /* ---------- Column hover & selection ---------- */
+
+    function setColumnHover(col) {
+      if (col === hoveredColumn) return;
+      hoveredColumn = col;
+      document.querySelectorAll('#table .column-hover').forEach(cell => cell.classList.remove('column-hover'));
+      if (col !== null) {
+        document.querySelectorAll(`#table th[data-col='${col}'], #table tbody td[data-col='${col}']`)
+          .forEach(cell => cell.classList.add('column-hover'));
+      }
+    }
+
+    function toggleColumn(col) {
+      selectedColumn = selectedColumn === col ? null : col;
+      render();
+    }
+
+    /* ---------- Tabs & routing ---------- */
+
+    function getTabFromPath(currentPath) {
+      const normalizedPath = (currentPath || '/').replace(/\/+$/, '') || '/';
+      return Object.keys(teams).find(tab => teams[tab].route === normalizedPath) || 'support';
+    }
+
+    function updateRoute(tabName) {
+      const nextPath = teams[tabName].route;
+      const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (currentPath === nextPath || window.location.protocol === 'file:') return;
+      try {
+        window.history.pushState({ tab: tabName }, '', nextPath);
+      } catch (error) { /* routing is unavailable in this context; tabs still work */ }
+    }
+
+    function switchTab(tabName) {
+      activeTab = teams[tabName] ? tabName : 'support';
+      const details = teams[activeTab];
+      teamData = loadTeam(activeTab);
+      updateRoute(activeTab);
+      document.getElementById('viewTitle').textContent = details.title;
+      document.getElementById('viewDescription').textContent = details.description;
+      document.getElementById('schedulePanel').setAttribute('aria-labelledby', `tab-${activeTab}`);
+      document.querySelectorAll('.tab-button').forEach((button) => {
+        const isActive = button.dataset.tab === activeTab;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-selected', String(isActive));
+        button.tabIndex = isActive ? 0 : -1;
+      });
+      render();
+    }
+
+    /* ---------- Edit modal ---------- */
+
+    const modal = document.getElementById('modal');
+    const editStart = document.getElementById('editStart');
+    const editEnd = document.getElementById('editEnd');
+    const editLunch = document.getElementById('editLunch');
+    const formError = document.getElementById('formError');
+
+    function openModal(name) {
+      const member = teamData.find(m => m.name === name);
+      if (!member) return;
+      editingName = name;
+      const info = describeMember(member, new Date());
+      document.getElementById('modalName').textContent = `${member.name}’s hours`;
+      document.getElementById('modalZone').textContent =
+        `Times are in ${member.name}’s local time (${member.country}, ${formatUtcOffset(info.offset)}).`;
+      editStart.value = formatHour(info.startLocal);
+      editEnd.value = formatHour(info.endLocal);
+      editLunch.value = formatHour(info.lunchLocal);
+      document.getElementById('resetMember').hidden = !member.isCustom;
+      formError.textContent = '';
+      updatePreview();
+      lastFocused = document.activeElement;
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      editStart.focus();
     }
 
     function closeModal() {
-      document.getElementById('modal').classList.remove('active');
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      const name = editingName;
+      editingName = null;
+      const target = name && document.querySelector(`.edit-btn[data-edit="${CSS.escape(name)}"]`);
+      (target || (lastFocused && lastFocused.isConnected ? lastFocused : null))?.focus();
     }
 
-    function saveEdit() {
-      const member = teamData[editingIndex];
-      const startValue = parseFloat(document.getElementById('editStart').value);
-      const endValue = parseFloat(document.getElementById('editEnd').value);
-      if (isNaN(startValue) || isNaN(endValue)) {
-        alert('Please enter valid times.');
+    function readForm() {
+      const member = teamData.find(m => m.name === editingName);
+      const offset = getUtcOffset(member.timeZone);
+      const startLocal = parseTime(editStart.value);
+      const endLocal = parseTime(editEnd.value);
+      const lunchLocal = parseTime(editLunch.value);
+
+      if (isNaN(startLocal) || isNaN(endLocal)) return { error: 'Enter both a start and an end time.' };
+      const duration = normalizeHour(endLocal - startLocal);
+      if (duration < EPSILON) return { error: 'The end time must be different from the start time.' };
+
+      const schedule = { start: normalizeHour(startLocal - offset) };
+      schedule.end = schedule.start + duration;
+      if (!isNaN(lunchLocal)) {
+        const lunchIntoShift = normalizeHour(lunchLocal - startLocal);
+        if (lunchIntoShift + LUNCH_HOUR > duration + EPSILON) {
+          return { error: 'Lunch must start at least one hour before the shift ends.' };
+        }
+        if (!near(lunchIntoShift, 4)) schedule.lunchStart = lunchLocal;
+      }
+      return { schedule, duration, offset };
+    }
+
+    function updatePreview() {
+      const preview = document.getElementById('utcPreview');
+      if (!editingName) return;
+      const result = readForm();
+      if (result.error) {
+        preview.textContent = 'In UTC: enter valid times to preview.';
         return;
       }
-      member.start = startValue;
-      member.end = endValue;
+      const { schedule, duration } = result;
+      preview.textContent = `In UTC: ${formatHour(schedule.start)}–${formatHour(schedule.end)} · ${formatDuration(duration)} shift including lunch`;
+    }
+
+    function saveEdit(event) {
+      event.preventDefault();
+      const result = readForm();
+      if (result.error) {
+        formError.textContent = result.error;
+        return;
+      }
+      const overrides = readOverrides(activeTab);
+      const defaultMember = teams[activeTab].defaults.find(m => m.name === editingName);
+      if (matchesDefault(result.schedule, defaultMember)) {
+        delete overrides[editingName];
+      } else {
+        overrides[editingName] = result.schedule;
+      }
+      writeOverrides(activeTab, overrides);
+      teamData = loadTeam(activeTab);
       render();
       closeModal();
     }
 
-    window.onclick = (e) => {
-      const modal = document.getElementById('modal');
-      if (e.target === modal) closeModal();
-    };
+    function resetMember() {
+      const overrides = readOverrides(activeTab);
+      delete overrides[editingName];
+      writeOverrides(activeTab, overrides);
+      teamData = loadTeam(activeTab);
+      render();
+      closeModal();
+    }
 
-    document.querySelectorAll('.tab-button').forEach((button) => {
-      button.addEventListener('click', () => switchTab(button.dataset.tab));
+    function trapFocus(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = [...modal.querySelectorAll('button, input')]
+        .filter(el => !el.hidden && !el.disabled && el.offsetParent !== null);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    /* ---------- Wiring ---------- */
+
+    const table = document.getElementById('table');
+
+    table.addEventListener('mouseover', (event) => {
+      const cell = event.target.closest('[data-col]');
+      setColumnHover(cell ? Number(cell.dataset.col) : null);
     });
+    table.addEventListener('mouseleave', () => setColumnHover(null));
+    table.addEventListener('click', (event) => {
+      const editTarget = event.target.closest('[data-edit]');
+      if (editTarget) {
+        openModal(editTarget.dataset.edit);
+        return;
+      }
+      const cell = event.target.closest('[data-col]');
+      if (cell && !cell.closest('tfoot')) {
+        const col = Number(cell.dataset.col);
+        toggleColumn(col);
+        if (cell.classList.contains('hour-btn')) {
+          table.querySelector(`.hour-btn[data-col='${col}']`)?.focus();
+        }
+      }
+    });
+
+    document.getElementById('columnDetails').addEventListener('click', (event) => {
+      if (event.target.closest('[data-clear-column]')) {
+        selectedColumn = null;
+        render();
+      }
+    });
+
+    document.querySelectorAll('[data-time-mode]').forEach((button) => {
+      button.addEventListener('click', () => {
+        timeMode = button.dataset.timeMode;
+        safeStorageSet('timeMode', timeMode);
+        updateTimeModeButtons();
+        render();
+      });
+    });
+
+    function updateTimeModeButtons() {
+      document.querySelectorAll('[data-time-mode]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.timeMode === timeMode));
+      });
+    }
+
+    document.getElementById('resetView').addEventListener('click', () => {
+      const title = teams[activeTab].title;
+      if (!confirm(`Reset all your edits for ${title}? This only affects this browser.`)) return;
+      writeOverrides(activeTab, {});
+      teamData = loadTeam(activeTab);
+      render();
+    });
+
+    const tabButtons = [...document.querySelectorAll('.tab-button')];
+    tabButtons.forEach((button, index) => {
+      button.addEventListener('click', () => switchTab(button.dataset.tab));
+      button.addEventListener('keydown', (event) => {
+        const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabButtons.length - 1 };
+        if (!(event.key in moves)) return;
+        event.preventDefault();
+        const next = tabButtons[(moves[event.key] + tabButtons.length) % tabButtons.length];
+        next.focus();
+        switchTab(next.dataset.tab);
+      });
+    });
+
+    document.getElementById('editForm').addEventListener('submit', saveEdit);
+    document.getElementById('editForm').addEventListener('input', () => {
+      formError.textContent = '';
+      updatePreview();
+    });
+    document.getElementById('resetMember').addEventListener('click', resetMember);
+    modal.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', closeModal));
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+    modal.addEventListener('keydown', trapFocus);
 
     window.addEventListener('popstate', () => {
       switchTab(getTabFromPath(window.location.pathname));
     });
 
+    document.getElementById('localModeButton').textContent = `My time (${viewerZoneName()})`;
+    updateTimeModeButtons();
     switchTab(getTabFromPath(window.location.pathname));
+
+    // Keep the "now" marker, coverage and panel current. Skip while editing so the open form isn't disturbed.
+    setInterval(() => {
+      if (!editingName) render();
+    }, 30000);
   </script>
 </body>
 </html>
